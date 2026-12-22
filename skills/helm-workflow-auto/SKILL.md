@@ -17,7 +17,7 @@ requires_skills:
 
 ## Overview
 
-`helm:auto` 为带人工闸门的分步开发编排入口。以 `.openspec/changes/<name>/helm-auto-memory.md` 追踪进度；每步完成后更新 memory，**未经人类确认不得进入下一步**。
+`helm:auto` 为带人工闸门的分步开发编排入口。以 `openspec/changes/<name>/helm-auto-memory.md` 追踪进度；每步完成后更新 memory，**未经人类确认不得进入下一步**。
 
 explore / propose / apply / 单元测试一律走 **HELM canonical skill**，不直接调用底层 OpenSpec 命令。
 
@@ -45,7 +45,7 @@ explore / propose / apply / 单元测试一律走 **HELM canonical skill**，不
 2. `wiki_id` 不清楚时询问人类伙伴
 3. **Change 命名**：`<name>` 仅小写字母与横杠，格式 `wiki-{wiki_id}-{业务名}-{用户名}`；用户名中的 `.` 转为 `-`
 4. 若不确认 `<name>` 或 change 不存在，询问人类伙伴或给出建议 `<name>`
-5. 读取 `.openspec/changes/<name>/helm-auto-memory.md` 确认当前进度；不存在则按模板创建
+5. 读取 `openspec/changes/<name>/helm-auto-memory.md` 确认当前进度；不存在则按模板创建
 
 ### 流程图
 
@@ -76,7 +76,7 @@ graph LR
 ### 约束
 
 - **不要自行进入下一阶段**；每步末尾必须用询问模板征求人类确认（Build Gate 除外，自动执行）
-- 事实源：`.openspec/changes/<name>/` 下 artifacts；冲突时先 `helm-workflow-reverse-sync`
+- 事实源：`openspec/changes/<name>/` 下 artifacts；冲突时先 `helm-workflow-reverse-sync`
 
 ### 询问模板
 
@@ -104,9 +104,9 @@ graph LR
 
 1.4 结合 brainstorming 的发散思维与 explore 的调查能力，帮助人类伙伴探索问题空间；优先可视化思考（ASCII 图表达架构与数据流）。
 
-1.5 需求与探索收敛后，将总结写入 `.openspec/changes/<name>/learnings.md`。
+1.5 需求与探索收敛后，将总结写入 `openspec/changes/<name>/learnings.md`。
 
-1.6 更新`.openspec/changes/<name>/helm-auto-memory.md`（勾选 Step 1），如果是需求变动或新增需求，追加新的需求功能点记忆。
+1.6 更新`openspec/changes/<name>/helm-auto-memory.md`（勾选 Step 1），如果是需求变动或新增需求，追加新的需求功能点记忆。
 
 1.7 使用询问模板确认是否进入 Step 2。
 

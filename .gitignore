@@ -38,8 +38,8 @@ helm-workflow.blocklist.local
 # 评审报告落盘目录（内容可能含业务代码与路由，绝不入库）
 reviews/
 # 活动 change 下的报告同属评审产物
-.openspec/changes/**/code-review-*.md
-.openspec/changes/**/commit-impact-*.md
+openspec/changes/**/code-review-*.md
+openspec/changes/**/commit-impact-*.md
 
 # 临时工作目录（init 会在生成的仓库里追加 /temp/）
 temp/

@@ -139,7 +139,7 @@ diff 为空且未给路径 → 输出一行 `无可审查改动（scope=<scope>�
 
 ### S3.1 落盘位置
 
-`<change_root>` 取 `profile.change_root`，缺省 `.openspec/changes`（`spec_source != openspec` 时为 `helm/changes`）。`<root>` 为项目根；workbench 多仓模式下报告放 **workspace 根**下的 `reviews/`。
+`<change_root>` 取 `profile.change_root`，缺省 `openspec/changes`（`spec_source != openspec` 时为 `helm/changes`）。`<root>` 为项目根；workbench 多仓模式下报告放 **workspace 根**下的 `reviews/`。
 
 优先级（取第一个可用）：
 

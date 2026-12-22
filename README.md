@@ -49,7 +49,7 @@ Human-gated Engineering Lifecycle Method
 | 代码位置 | 当前仓库 | 各业务仓；工作台仓只保留治理资产 |
 | 判定 | 无 `.workbench.yaml`，且当前目录在 git 仓库内 | 当前目录或祖先目录存在 `.workbench.yaml`（向上最多 10 层） |
 
-工作台写 `repos.manifest.yaml`（入库，描述有哪些仓、角色与分支策略）与本机 `.state/repos.links.yaml`（不入库，只描述本机路径）。**路径的唯一权威是 links 文件**：manifest 里即使出现 `repo_path` 也不作为路径来源，避免把 A 机器的路径带到 B 机器。需求落在 `features/<年>/<日期>_<中文名>/`，change 仍在 `.openspec/changes/<name>/`。
+工作台写 `repos.manifest.yaml`（入库，描述有哪些仓、角色与分支策略）与本机 `.state/repos.links.yaml`（不入库，只描述本机路径）。**路径的唯一权威是 links 文件**：manifest 里即使出现 `repo_path` 也不作为路径来源，避免把 A 机器的路径带到 B 机器。需求落在 `features/<年>/<日期>_<中文名>/`，change 仍在 `openspec/changes/<name>/`。
 
 ### 全链路
 
@@ -231,7 +231,7 @@ HELM 多数纪律是**硬规则**（禁止自动 `push`、禁止自动 `stash`�
 | --- | --- |
 | `<AGENT_DIR>/helm-workflow.local.yaml` | 本机宿主目录；首次 install 从 example 拷贝，再 install 不覆盖 |
 | `helm-profile.yaml` 或 local.yaml 的 `profile` 段 | 项目画像（构建、测试、符号定位、审查维度） |
-| `.openspec/changes/<name>/.helm-state.yaml` | 单个 change 的闸门字段 |
+| `openspec/changes/<name>/.helm-state.yaml` | 单个 change 的闸门字段 |
 
 改配置后一般**下一次**进入对应阶段即生效，不必重装。
 
@@ -258,7 +258,7 @@ HELM 多数纪律是**硬规则**（禁止自动 `push`、禁止自动 `stash`�
 | --- | --- | --- |
 | 命令 | `build_command`、`test_command`、`lint_command`、`artifact_command` | `null`，对应证据跳过（`lint` 不扣分） |
 | 定位 | `source_roots`、`test_roots`、`symbol_locator`、`symbol_pattern` | 按 `project.language` 推导；`unknown` 取 `["."]` |
-| 范围 | `repo_mode`、`target_repos`、`state_dir`、`change_root` | `auto`；单仓取 `[self]`；`.state`；`.openspec/changes` |
+| 范围 | `repo_mode`、`target_repos`、`state_dir`、`change_root` | `auto`；单仓取 `[self]`；`.state`；`openspec/changes` |
 | 审查 | `review_dimensions`、`min_scenarios`、`require_tests_per_task` | `[spec, quality]`；按 `project.kind` 推导 |
 
 加载顺序是「内置默认 → `helm-profile.yaml` → local.yaml 画像段 → `profile_override`」，逐键合并、不整体替换。完整 23 键与逐键默认值见 `helm-workflow.local.example.yaml`；`profile_override` 只用于本机临时覆盖，不入库。画像是给阶段 skill 读的约定，CLI 本身不解析它。
@@ -383,7 +383,7 @@ HELM 多数纪律是**硬规则**（禁止自动 `push`、禁止自动 `stash`�
 /helm:code-review
 ```
 
-有活动 change 时报告落在 `.openspec/changes/<name>/code-review-<YYYY-MM-DD>.md`，否则落在项目根的 `reviews/`；工作台模式下放 workspace 根的 `reviews/`。
+有活动 change 时报告落在 `openspec/changes/<name>/code-review-<YYYY-MM-DD>.md`，否则落在项目根的 `reviews/`；工作台模式下放 workspace 根的 `reviews/`。
 
 ## 4.10 `/helm:commit-impact`
 
@@ -505,7 +505,7 @@ your-project/                    # 业务 Git 仓库
 │   ├── templates/
 │   ├── .helm-version            # 清单：卸载、升级、孤儿清理以它为准
 │   └── helm-workflow.local.yaml # 用户配置，upgrade 不覆盖
-└── .openspec/
+└── openspec/
     └── changes/<name>/          # 变更事实源（proposal/specs/design/tasks/log/.helm-state.yaml）
 ```
 
@@ -651,6 +651,6 @@ git config core.hooksPath .githooks
 
 # 12. 来源与致谢
 
-**流程骨架建立在规格驱动交付（spec-driven delivery）这一业界通行实践之上。** HELM 的阶段划分（explore → propose → apply → verify → archive）、`HARD-GATE` 闸门语义、`Reverse Sync` 冲突处理、`.openspec/changes/<name>/` 的产物布局、以及 `L0/L1/L2/L3` 的分层方式，都是这类工作流的常见构成。HELM 在其之上做的是三件事：把命名与目录改成宿主中立的通用形态、补上安装器与结构校验、把「什么时候必须停」写成可机检的契约。
+**流程骨架建立在规格驱动交付（spec-driven delivery）这一业界通行实践之上。** HELM 的阶段划分（explore → propose → apply → verify → archive）、`HARD-GATE` 闸门语义、`Reverse Sync` 冲突处理、`openspec/changes/<name>/` 的产物布局、以及 `L0/L1/L2/L3` 的分层方式，都是这类工作流的常见构成。HELM 在其之上做的是三件事：把命名与目录改成宿主中立的通用形态、补上安装器与结构校验、把「什么时候必须停」写成可机检的契约。
 
 **工具与技能生态来自公开项目。** 规格管理复用 [OpenSpec](https://github.com/Fission-AI/OpenSpec) 的结构关键字；实现阶段的 TDD、brainstorming、subagent 协作依赖 [Superpowers](https://github.com/obra/superpowers) 提供的 skill 集；代码理解与影响分析依赖 [GitNexus](https://github.com/abhigyanpatwari/GitNexus)。这三者都通过宿主环境或 `npx` 获取，不随本仓分发。

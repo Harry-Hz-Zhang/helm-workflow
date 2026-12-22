@@ -22,7 +22,7 @@ Canonical 编排入口：OpenSpec artifacts 事实源、复杂度分层、init +
 
 ## Process
 
-1. 定位 active change：`.openspec/changes/<name>/`（proposal、specs、design、tasks、log、`.helm-state.yaml`；apply-sprint 另有 `sprint-state.json`）
+1. 定位 active change：`openspec/changes/<name>/`（proposal、specs、design、tasks、log、`.helm-state.yaml`；apply-sprint 另有 `sprint-state.json`）
 2. 读取 `complexity_mode`：🟢 lightweight / 🟡🔴 standard
 3. **13 阶段 routing**（canonical skill 名 = 目录名）：
 

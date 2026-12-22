@@ -1,4 +1,4 @@
-# 复制到 .openspec/changes/<name>/.helm-state.yaml 并按 change 更新
+# 复制到 openspec/changes/<name>/.helm-state.yaml 并按 change 更新
 # 权威字段：本文件是 state 的唯一结构定义；derive 出来的五个旗标一旦写入只读不改。
 
 # ── 执行策略 ────────────────────────────────────────────
