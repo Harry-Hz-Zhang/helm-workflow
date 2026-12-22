@@ -42,7 +42,7 @@ requires_skills:
 
 ### Phase 1 — 状态文件
 
-- **Canonical 路径**（与宿主无关）：`.openspec/changes/<change-name>/sprint-state.json`
+- **Canonical 路径**（与宿主无关）：`openspec/changes/<change-name>/sprint-state.json`
 - 在 `.helm-state.yaml` 回写 `sprint_state_path`（同上相对路径）、`execution_mode: sprint`
 - 格式参考：仓库 `templates/sprint-state.example.json`
 - **禁止**写入宿主配置根下的 `sprint-state/` 子目录（历史路径已废弃；状态必须与 change 同目录）

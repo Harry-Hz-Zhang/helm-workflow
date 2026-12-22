@@ -44,12 +44,12 @@ requires_skills:
 1. 调用 `resolveRoot()` 获取 `{ root, mode }`
    - 解析契约见 `references/workbench-resolution.md`；**MUST NOT** 自行假设返回值或在失败时回退到当前目录。
 2. `mode=workbench`：
-   - artifacts 根 = `<root>/.openspec/changes/<name>/`
+   - artifacts 根 = `<root>/openspec/changes/<name>/`
    - 产出 feature 级 `outline-design.md`（多 change / standard 必须产出；🟢 单 change 可不写）
    - 产出 `20-design/handoffs/<change-id>.md`（每 change 一份，可 stub，propose 前写满）
    - 更新 `00-feature.md` 的 `change_candidates` 表（含 depends_on / 可并行标注）
    - 脑暴只在 explore
-3. `mode=single-repo`（单库）：保持今日行为（决策树穷举 + handoff 落盘到 .openspec/changes/）
+3. `mode=single-repo`（单库）：保持今日行为（决策树穷举 + handoff 落盘到 openspec/changes/）
 
 ### S1 — 强制加载前置 skill
 
@@ -69,7 +69,7 @@ requires_skills:
 
    **需求来源（按 S0 的 mode 分流）**：
    - `mode=workbench`：读取 `10-requirements/requirement-snapshot.md` + `10-requirements/prd/` 下所有 PRD 文档。PRD 是**业务真相源**（接口定义、业务规则、验收标准），PRD 为空 → 降级仅用 需求快照
-   - `mode=single-repo`：读取用户输入的 handoff 主题描述 + `.openspec/changes/<name>/exploration-handoff.md`（若存在）
+   - `mode=single-repo`：读取用户输入的 handoff 主题描述 + `openspec/changes/<name>/exploration-handoff.md`（若存在）
 
    覆盖至少以下类别：
 
@@ -125,7 +125,7 @@ requires_skills:
 1. **Handoff 落盘**（自检通过后）：
    - 读取 `templates/exploration-handoff.md` 模板（3 段：决策清单 / 客观阻塞 / 下一步建议）
    - 禁止写：正式设计合同、完整验收、完整 task 拆分、**任何"未决问题 / Open Questions / 暂未确定"段**
-   - 有 active change → `.openspec/changes/<name>/exploration-handoff.md` 并回写 `.helm-state.yaml.exploration_handoff_path`
+   - 有 active change → `openspec/changes/<name>/exploration-handoff.md` 并回写 `.helm-state.yaml.exploration_handoff_path`
    - 无 change → 宿主 runtime 目录 `last-exploration-handoff.md`，propose 后须回写到 change
    - 输出 handoff 路径与「下一步建议」后才建议 propose/apply
    - 可选 learnings 写入 change 的 `learnings.md`

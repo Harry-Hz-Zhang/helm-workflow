@@ -36,7 +36,7 @@ requires_skills:
    - 消费 `20-design/handoffs/<change-id>.md`（不再脑暴，brainstorm 仅 explore）
    - 校验 handoff 已写满（stub → 硬停，提示回 explore 续写）
    - 校验 `depends_on` 已满足（未满足 → 硬停）
-   - artifacts 根 = `<root>/.openspec/changes/<name>/`
+   - artifacts 根 = `<root>/openspec/changes/<name>/`
 3. `mode=single-repo`（单库）：保持今日行为（S1 及后续步骤不变）
 
 ### S1 — 加载编排与 OpenSpec
@@ -51,7 +51,7 @@ requires_skills:
 
 ### S2 — Handoff 承接
 
-1. 若来自 explore：必读 `.openspec/changes/<name>/exploration-handoff.md` 或 runtime `last-exploration-handoff.md`
+1. 若来自 explore：必读 `openspec/changes/<name>/exploration-handoff.md` 或 runtime `last-exploration-handoff.md`
 2. 无 handoff 但用户声称来自 explore → **停止**，提示先 explore
 3. handoff 仅作过渡输入；正式约束须写入 proposal/specs/tasks；冲突以 artifacts 为准并记 log
 

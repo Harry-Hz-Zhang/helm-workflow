@@ -34,10 +34,10 @@ requires_skills:
 1. 调用 `resolveRoot()` 获取 `{ root, mode }`
    - 解析契约见 `references/workbench-resolution.md`；**MUST NOT** 自行假设返回值或在失败时回退到当前目录。
 2. `mode=workbench`：
-   - Reverse Sync 改 `<root>/.openspec/changes/<name>/`（及必要时 feature 级 `outline-design.md`）
+   - Reverse Sync 改 `<root>/openspec/changes/<name>/`（及必要时 feature 级 `outline-design.md`）
    - 禁止改错根（MUST NOT 改业务仓 openspec）
 3. `mode=single-repo`（单库）：
-   - Reverse Sync 改 `<cwd>/.openspec/changes/<name>/`（今日行为）
+   - Reverse Sync 改 `<cwd>/openspec/changes/<name>/`（今日行为）
    - 保持今日行为
 
 ### S1 — 强制加载前置 skill

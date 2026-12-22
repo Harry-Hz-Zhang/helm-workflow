@@ -16,7 +16,7 @@ apply/fix 阶段的 Git 纪律：进入分支前确认、单 task commit（可�
 
 - **非 master/main**：直接放行。
 - **master/main**：**不得**直接在该分支上 apply/fix，但**也不得**静默硬停。按以下子流程处理：
-  1. 生成默认分支名：`feature/<change-name>`（`change-name` 取自 `.openspec/changes/<name>/` 目录名；fix 阶段取自 `.helm-state.yaml` 的 `active_change`）
+  1. 生成默认分支名：`feature/<change-name>`（`change-name` 取自 `openspec/changes/<name>/` 目录名；fix 阶段取自 `.helm-state.yaml` 的 `active_change`）
      - 若 `.helm-state.yaml` 已有 `branch_name`，以该值为默认值；否则用 `feature/<change-name>`。
   2. 主会话**必须**通过用户确认机制（如 `AskUserQuestion` 或等价的交互式提示）展示：
      - 当前分支（master/main）

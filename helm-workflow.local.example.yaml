@@ -87,7 +87,7 @@ codegraph_max_concurrency: 2
 #   require_tests_per_task: true                               # 缺失时默认：按 project.kind 推导
 #   review_dimensions: [spec, quality, security]               # 缺失时默认：[spec, quality]
 #   spec_source: openspec                                      # 缺失时默认：openspec（openspec/adr/issues/none）
-#   change_root: .openspec/changes                             # 缺失时默认：.openspec/changes（本仓约定）；spec_source != openspec → helm/changes
+#   change_root: openspec/changes                             # 缺失时默认：openspec/changes（本仓约定）；spec_source != openspec → helm/changes
 #   repo_mode: workbench                                       # 缺失时默认：auto（存在 <state_dir>/repos.links.yaml → workbench，否则 single）
 #   target_repos: [order-service, order-mock]                 # 缺失时默认：single → [self]；workbench → [] 并硬停
 #   state_dir: .state                                          # 缺失时默认：.state
